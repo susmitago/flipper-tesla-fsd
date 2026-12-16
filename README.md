@@ -395,4 +395,6 @@ GPL-3.0
 
 ## Disclaimer
 
+For a safety issue, use the [security reporting policy](SECURITY.md). Keep VINs, precise locations and raw vehicle logs out of public threads. Do not reproduce a fault while driving.
+
 Educational and research use only. **FSD is a premium Tesla feature and must be properly purchased or subscribed to.** Modifying vehicle systems may void your warranty and may violate local laws. You are solely responsible for what you do with this. Full safety and responsible-use notes in [`SECURITY.md`](SECURITY.md).
