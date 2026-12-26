@@ -24,9 +24,9 @@ One frame per line. `#` starts a comment.
 
 | Token | Meaning | Default |
 |-------|---------|---------|
-| `ID#DATA` | hex CAN id, `#`, then 0–8 hex data bytes | required |
-| `repeat=N` | send the frame N times | 1 |
-| `delay=N` | milliseconds between sends (`delay=100ms` also accepted) | 50 |
+| `ID#DATA` | hex CAN id (up to 8 digits), `#`, then 0–8 hex data bytes | required |
+| `repeat=N` | send the frame N times, 1–65535 (`0` counts as 1) | 1 |
+| `delay=N` | milliseconds between sends (`delay=100ms` also accepted), at most 65535 | 50 |
 | `# Name: ...` | profile name shown on the Flipper | filename |
 
 `0x229` (`SCCM_rightStalk`) lines are skipped on load for safety: a pulled-down
@@ -34,6 +34,14 @@ right stalk is a request to shift into Drive or engage Autopilot.
 
 A leading `(timestamp) bus ` candump prefix is ignored, so you can paste a line
 straight from `apps_data/tesla_mod/captures/*.log`.
+
+### Limits
+
+- Only the first 4095 bytes of the file are read, comments included.
+- At most 48 frames are loaded. Lines after the 48th frame are ignored.
+- A line that cannot be read is skipped without a message: no `#`, an odd
+  number of data digits, or more than 8 data bytes. Compare the frame count on
+  the dry-run screen with your file before you arm.
 
 ## Using it on the Flipper
 
